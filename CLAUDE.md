@@ -2,6 +2,9 @@
 
 Territorial intelligence for Granada and its metropolitan area. Personal project.
 
+Simplicity first: every component must answer a concrete phase-1 need. No noise, no unused features.
+Design requirements (UI rules included): `docs/design_requirements.md`.
+
 - Product definition: `docs/spec.md`. Data sources and granularity: `docs/data_availability.md`.
 - Conda environment: `barrio_env`.
 - Docs are written in Spanish; code, identifiers and commits in English.
