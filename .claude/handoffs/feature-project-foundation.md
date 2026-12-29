@@ -11,7 +11,7 @@
 
 ## Pending on the user
 - Vector layer (Shapefile) of the neighbourhood association areas from GeoGranada.
-- Review and merge of PR #1 (https://github.com/juanhdezz/barrio/pull/1) into `develop`.
+- (PR #1 merged into `develop` on 2026-12-29; this branch is closed.)
 
 ## Next
 - Indicator catalogue (15-25): source, native level, assignment method, direction, confidence.
