@@ -2,7 +2,7 @@
 
 Consultado el 2026-12-29 en los portales de cada fuente. Se ha comprobado que responden los
 enlaces de descarga de INE (población, renta, censo 2021, secciones), IECA (malla y DERA), GTFS
-urbano y del Consorcio, y Geofabrik. **Solo se ha descargado e inspeccionado la población del INE**
+urbano y del Consorcio, y Geofabrik. **Solo se han descargado e inspeccionado la población del INE, SERPAVI y el GTFS del metro**
 (ver cobertura); del resto, cobertura y calidad están pendientes. *Sin verificar* = no confirmado.
 
 ## Matriz
@@ -12,6 +12,7 @@ urbano y del Consorcio, y Geofabrik. **Solo se ha descargado e inspeccionado la 
 | Población por sexo y edad quinquenal | [INE Censo Anual](https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69181.csv) (Granada) | Sección censal | 2021-2026, anual | CC BY 4.0 | Directa |
 | Renta, tamaño de hogar, hogares unipersonales | [INE Atlas de renta](https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/31025.csv) | Sección censal | 2015-2024, anual | CC BY 4.0 | Directa (ver avisos) |
 | Vivienda: total, principal o no, tenencia; hogares | [INE Censo 2021](https://www.ine.es/censos2021/C2021_Indicadores.csv) | Sección censal | 2021, puntual | CC BY 4.0 | Directa |
+| Alquiler por m² | [SERPAVI, Ministerio de Vivienda](https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/2026-03_09_bd_SERPAVI_2011-2024%20-%20DEFINITIVO%20WEB_v2.xlsx) | Sección censal 2021 | 2011-2024 | Sin verificar | Directa |
 | Límites de sección | [INE seccionado](https://www.ine.es/dyngs/DAB/index.htm?cid=1389) | Sección censal | 2001, 2003-2026 | CC BY 4.0 | Geometría base |
 | Población en malla 250 m | [IECA](https://www.juntadeandalucia.es/datosabiertos/portal/dataset/distribucion-espacial-de-la-poblacion-en-andalucia) | Celda 250 m | 2024, anual | CC BY 4.0 | Agregación espacial |
 | Centros sanitarios, educativos, farmacias | [IECA DERA, bloque 12](https://www.juntadeandalucia.es/datosabiertos/portal/dataset/datos-espaciales-de-referencia-andalucia-dera) | Punto | Fichero de abril 2026 | CC BY 4.0 | Distancia por red |
@@ -19,7 +20,7 @@ urbano y del Consorcio, y Geofabrik. **Solo se ha descargado e inspeccionado la 
 | Red peatonal, comercio, equipamientos | [OSM, Geofabrik](https://download.geofabrik.de/europe/spain/andalucia.html) | Punto y línea | Diaria | ODbL | Distancia por red |
 | Bus urbano | [GTFS](http://movilidadgranada.org/gtfs/gtfs.zip) / [NAP](https://nap.transportes.gob.es) | Parada y horario | Dic. 2026 | Directo: sin verificar; NAP: atribución | Distancia por red |
 | Bus interurbano | [GTFS CTAN](https://api.ctan.es/v1/datos/UNIFICADO/gtfs.zip) (toda Andalucía) | Parada y horario | Diaria | Citar portal y fecha | Distancia por red |
-| Metro | [GTFS en NAP](https://nap.transportes.gob.es) (requiere registro) | Parada y horario | Fecha actual sin verificar | Atribución | Distancia por red |
+| Metro | [GTFS en NAP](https://nap.transportes.gob.es) (requiere registro) | Parada y horario | 26-10-2026 a 20-03-2027 | Atribución | Distancia por red |
 | Temperatura de superficie | [Landsat 8/9](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature) | 30 m (nativo 100 m) | 16 días por satélite | Sin verificar | Estadística zonal |
 | Cobertura del suelo, arbolado urbano | Copernicus Urban Atlas (ES501L3) | Polígono | 2018 y 2021 | Sin verificar | Estadística zonal |
 | Arbolado e impermeabilidad | [Copernicus HRL](https://land.copernicus.eu) | 10 m | Hasta 2024 (impermeabilidad) | Sin verificar | Estadística zonal |
@@ -52,6 +53,21 @@ Tabla INE 69181. En Granada capital, las 180 secciones suman exactamente el tota
 | Pulianas | 5.737 | 3 | 1.875-1.961 |
 
 En total, 298 secciones.
+
+## Cobertura comprobada: alquiler 2024
+
+SERPAVI usa las secciones de 2021 (294 en el piloto, las mismas que el INE ese año). Tienen
+mediana publicada 272 en vivienda colectiva, 115 en unifamiliar y 283 en alguna de las dos.
+Frente a las 298 secciones de 2026 hay 10 códigos nuevos sin dato y 6 que desaparecen: hace falta la
+tabla de correspondencia. Procede de datos fiscales de inmuebles alquilados como vivienda habitual.
+
+No se ha encontrado precio de compraventa abierto por debajo del municipio.
+
+## Comprobado: GTFS del metro
+
+Una línea (Albolote-Armilla) con 26 paradas, con coordenadas y horarios. Cada parada tiene un único
+identificador para los dos sentidos. De lunes a jueves, entre 7:00 y 9:00, salen 34-37 expediciones
+por parada sumando ambos. Los viernes tienen calendario propio.
 
 ## Conclusiones
 
